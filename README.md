@@ -47,12 +47,20 @@ Android 日报双阶段工作流：
 
 技能目录见 [`skills/travel-planner`](skills/travel-planner)。
 
+### goofish-shopping
+
+在后台搜索闲鱼、查看购买规格和实际价格，经授权向商家询价，并保存价格历史。
+支持定时巡检、按有效折数比较餐饮券、按需求推荐实物，以及本地和已配置渠道的通知。
+
+技能目录见 [`skills/goofish-shopping`](skills/goofish-shopping)。
+
 ## 插件包含内容
 
 `mirror-codex-skills` 会一起安装当前仓库 `skills/` 下的全部技能：
 
 - `android-daily-sheet-roundtrip`
 - `edge-cdp-session`
+- `goofish-shopping`
 - `performance-task-entry`
 - `travel-planner`
 
@@ -86,7 +94,7 @@ codex plugin list --marketplace mirror-codex-marketplace --available --json
 ```
 
 结果中应同时出现 Marketplace `mirror-codex-marketplace` 和已安装插件
-`mirror-codex-skills`，插件版本应为 `0.3.0` 或更高稳定版本。
+`mirror-codex-skills`，插件版本应为 `0.4.0` 或更高稳定版本。
 
 ## 获取更新
 
@@ -127,6 +135,10 @@ Python 包 `cryptography`、Windows Edge，以及可调用 Windows PowerShell �
 `travel-planner` 优先使用已配置的 FlyAI（飞猪）、12306、高德 MCP 和小红书只读 MCP。
 用户允许时，可用可核实的公开来源补齐未连接服务的数据，并标注待核实的项目。
 
+`goofish-shopping` 使用 WSL 或 Linux 后台浏览器，需要 Python 3、支持 `node:sqlite` 的 Node.js、
+Weston 和 Playwright Chromium。首次使用请用自己的闲鱼账号扫码。依赖安装和本机配置见
+[闲鱼 Skill 运行说明](skills/goofish-shopping/references/runtime.md)。
+
 ## 校验
 
 ```bash
@@ -155,4 +167,6 @@ python3 -m unittest discover \
   -p 'test_*.py'
 node --check skills/performance-task-entry/scripts/ensure_login.js
 node skills/performance-task-entry/tests/test_ensure_login_endpoint.js
+
+python3 -B skills/goofish-shopping/tests/test_workflow.py
 ```

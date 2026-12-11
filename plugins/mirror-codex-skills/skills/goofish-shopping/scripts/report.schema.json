@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "summary", "notices", "quotes"],
+  "properties": {
+    "status": {"type": "string", "enum": ["ok", "login_required", "verification_required", "error"]},
+    "summary": {"type": "string"},
+    "quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item_id", "specification", "sku_id", "store", "terms", "price", "question", "reply", "applicable"],
+        "properties": {
+          "item_id": {"type": "string"},
+          "specification": {"type": "string"},
+          "sku_id": {"type": "string"},
+          "store": {"type": "string"},
+          "terms": {"type": "string"},
+          "price": {"type": ["number", "null"]},
+          "question": {"type": "string"},
+          "reply": {"type": "string"},
+          "applicable": {"type": "boolean"}
+        }
+      }
+    },
+    "notices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "index"],
+        "properties": {
+          "source": {"type": "string", "enum": ["specification", "seller_quote", "seller_reply"]},
+          "index": {"type": "integer"}
+        }
+      }
+    }
+  }
+}

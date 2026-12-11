@@ -1,0 +1,4 @@
+interface:
+  display_name: "闲鱼搜索核价与监控"
+  short_description: "后台扫码登录、搜索真实价格、商家询价、历史趋势与定时多渠道通知"
+  default_prompt: "使用 $goofish-shopping 按我的条件在后台查闲鱼，核对规格和实际报价，保存价格历史并报告结果。"
