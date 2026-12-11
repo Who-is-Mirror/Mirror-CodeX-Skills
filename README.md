@@ -40,6 +40,13 @@ Android 日报双阶段工作流：
 
 技能目录：[`skills/performance-task-entry`](skills/performance-task-entry)
 
+### travel-planner
+
+规划、重排或模拟多日旅行。比较交通组合的门到门耗时和全程费用，按路线安排住宿、
+景点和餐饮，核对接驳、预约和返程余量。首选附逐日安排，备选说明受影响的日期和项目。
+
+技能目录见 [`skills/travel-planner`](skills/travel-planner)。
+
 ## 插件包含内容
 
 `mirror-codex-skills` 会一起安装当前仓库 `skills/` 下的全部技能：
@@ -47,6 +54,7 @@ Android 日报双阶段工作流：
 - `android-daily-sheet-roundtrip`
 - `edge-cdp-session`
 - `performance-task-entry`
+- `travel-planner`
 
 ## 让 Codex 安装
 
@@ -78,11 +86,11 @@ codex plugin list --marketplace mirror-codex-marketplace --available --json
 ```
 
 结果中应同时出现 Marketplace `mirror-codex-marketplace` 和已安装插件
-`mirror-codex-skills`，插件版本应为 `0.2.1` 或更高稳定版本。
+`mirror-codex-skills`，插件版本应为 `0.3.0` 或更高稳定版本。
 
 ## 获取更新
 
-`0.2.0` 起，三个技能都有同一个任务启动门禁。每个完整用户需求第一次使用任一
+`0.2.0` 起，插件技能共用一个任务启动门禁。每个完整用户需求第一次使用任一
 Mirror 技能时，Codex 会检查 GitHub `main` 的插件清单；只有远端稳定版本更高时，
 才自动执行：
 
@@ -98,7 +106,7 @@ Marketplace 状态后才显式重试。
 
 这不是后台轮询，也不是单纯重启 Codex 就刷新 GitHub。只有实际开始使用本插件技能
 的新任务才触发一次检查。仍在使用 `0.1.0` 的成员必须先手动执行上面两条命令一次，
-获得带更新器的 `0.2.1`；旧版本无法自动安装自己尚未包含的更新器。自动更新异常时，
+升级到带更新器的当前版本。自动更新异常时，
 同样可用这两条命令手动恢复。
 
 维护者发布新版本时，需要同步更新 `plugins/mirror-codex-skills/skills/`、提升
@@ -107,13 +115,17 @@ GitHub `main`。
 
 ## 运行依赖
 
-两个业务技能都依赖同版本的 `edge-cdp-session`。日报技能还依赖已安装的
+`android-daily-sheet-roundtrip` 和 `performance-task-entry` 依赖同版本的
+`edge-cdp-session`。日报技能还依赖已安装的
 `android-framework-codex-suite` 插件和 `android-daily-customer-guard` 技能。
 无需开启日常 Edge 的浏览器调试设置，也不复用日常 Edge 会话。
 
 `performance-task-entry` 需要 Node.js/npm、`playwright-cli`、Python 3、
 Python 包 `cryptography`、Windows Edge，以及可调用 Windows PowerShell 的 WSL 环境。
 账号密码由技能的本机加密凭据库管理，不包含在本仓库中。
+
+`travel-planner` 优先使用已配置的 FlyAI（飞猪）、12306、高德 MCP 和小红书只读 MCP。
+用户允许时，可用可核实的公开来源补齐未连接服务的数据，并标注待核实的项目。
 
 ## 校验
 

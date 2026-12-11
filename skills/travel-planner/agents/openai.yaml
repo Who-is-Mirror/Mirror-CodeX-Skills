@@ -1,0 +1,4 @@
+interface:
+  display_name: "旅行行程规划"
+  short_description: "比较多种交通组合和全程预算，按高德等公开榜单规划多日游览和顺路餐饮"
+  default_prompt: "用 $travel-planner 规划一次多日旅行，比较可行的交通组合和总预算，按公开榜单选景点与餐厅，并核对住宿、接驳和预约。"
